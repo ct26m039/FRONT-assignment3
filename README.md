@@ -8,7 +8,7 @@ The app can be reached at https://ct26m039.github.io/FRONT-assignment3/. No furt
 
 ## Setup steps for local launch
 
-npm run buil
+npm run build
 
 npm run preview
 
