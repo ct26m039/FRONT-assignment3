@@ -10,7 +10,7 @@ The app can be reached at https://ct26m039.github.io/FRONT-assignment3/. No furt
 
 npm run buil
 
->npm run preview
+npm run preview
 
 ## Rendering Decision: Overview Page
 
