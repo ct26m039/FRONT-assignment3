@@ -6,6 +6,11 @@ AI Disclosure: Refer to logs in the ai-logs directory.
 
 The app can be reached at https://ct26m039.github.io/FRONT-assignment3/. No further setup is required.
 
+## Setup steps for local launch
+
+>npm run build
+>npm run preview
+
 ## Rendering Decision: Overview Page
 
 **Reference to Task A:** Users repeatedly switch days, tracks, and levels. Since the entire data set is compact (20 sessions), the data is held on the client via `useConferenceData()`. The filter logic runs instantly and reactively directly in the browser. SSR is ruled out because of the latency when filtering. CSR provides the smoothest experience for attendees.
