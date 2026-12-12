@@ -58,13 +58,14 @@ const getAllSessions = () => allSessions
  * All criteria are optional; empty values are ignored.
  * `query` matches title, abstract and speaker names (case-insensitive).
  */
-function filterSessions({ query = '', trackId, day, level, format } = {}, sessions = allSessions) {
+function filterSessions({ query = '', trackId, day, level, format, room } = {}, sessions = allSessions) {
   const q = query.trim().toLowerCase()
   return sessions.filter((s) =>
     (!trackId || s.trackId === trackId) &&
     (!day || s.day === day) &&
     (!level || s.level === level) &&
     (!format || s.format === format) &&
+    (!room || s.roomId === room) &&
     (!q ||
       s.title.toLowerCase().includes(q) ||
       s.abstract.toLowerCase().includes(q) ||
@@ -101,6 +102,7 @@ const filterOptions = {
   days: data.conference.dates,
   levels: unique(data.sessions.map((s) => s.level)),
   formats: unique(data.sessions.map((s) => s.format)),
+  rooms: data.rooms,
 }
 
 // ---------- Conference (single session) ----------
