@@ -18,8 +18,22 @@
 			"preset": "recommended",
 			"complexity": "warn",
 			"security": "error",
-			"correctness": "warn",
-			"style": "info"
+			"correctness": {
+				"noUnusedVariables": {
+					"level": "error"
+				}
+			},
+			"style": {
+				"noMagicNumbers": "warn"
+			},
+			"suspicious": {
+				"noEvolvingTypes": {
+					"level": "error"
+				},
+				"noExplicitAny": {
+					"level": "error"
+				}
+			}
 		}
 	},
 	"javascript": {
