@@ -576,6 +576,54 @@ Ablauf: Unit-Tests für filterSessions({ room: 'main-hall' }) und kombinierte Fi
 - **Korrigiert/Abgelehnt:** Ich habe "Automatisierter Unit-Test" abgelehnt
 - **Prüfmethode:** Abgleichen der Ergebnisse der Prüfmethode mit den Daten aus useConferenceData.js
 
+### Eintrag
+- **Datum:** 12.12.2026
+- **Tool:** Gemini
+- **Prompt:** Gibt es Verbesserungsvorschläge zum vorhandenen Code Implementierung?
+- **Zweck:** Code-Review Optimierungen erkennen und finden
+- **Antwort:** 
+Auf Basis deiner bisher geposteten Code-Ausschnitte (BaseMenu.vue, ConferenceList.vue und useConferenceData.js) ergeben sich vier konkrete Verbesserungsvorschläge – von einem möglichen Funktionsbug beim Zurücksetzen bis zur einheitlichen Benennung im Code:
+
+1. Mögliche Fehlerquelle prüfen: resetFilters & initialer filters-State in ConferenceList.vue
+In deinem Ausschnitt von ConferenceList.vue war die Definition von filters und resetFilters() nicht sichtbar.
+
+Prüfpunkt: Falls dort noch const filters = ref({ query: '', trackId: '', day: '', level: '', format: '' }) steht und room: '' fehlt:
+
+beim Klick auf „Filter zurücksetzen“ wird filters.value.room nicht auf '' zurückgesetzt (oder bleibt undefined, was beim <select> zu einem falschen Anzeigestatus führen kann).
+
+Verbesserung: Sicherstellen, dass room: '' sowohl im initialen filters-Objekt als auch in resetFilters() explizit enthalten ist.
+
+2. Einheitliche Benennung: room vs. roomId (wie trackId)
+Im gesamten Projekt werden Fremdschlüssel-Filter mit dem Suffix Id benannt (trackId in BaseMenu.vue, ConferenceList.vue, useConferenceData.js und conference-data.json). Beim neuen Filter wird jedoch room (statt roomId) verwendet, obwohl der Wert die ID ("main-hall", "room-a") ist.
+
+Verbesserung (optional, für höhere Konsistenz): In BaseMenu.vue (key: 'roomId'), ConferenceList.vue (filters.roomId) und filterSessions({ ..., roomId }) durchgehend roomId verwenden – oder zumindest im Kommentar in BaseMenu.vue (// { query, trackId, day, level, format, room }) den neuen Schlüssel dokumentieren, damit Kommentar und Code nicht auseinanderlaufen.
+
+3. Sprache im UI vereinheitlichen (Room vs. Raum / Saal)
+In BaseMenu.vue sind alle bestehenden Filter-Labels auf Deutsch gehalten (Track, Tag, Level, Format), während der neue Eintrag auf Englisch beschriftet ist:
+
+JavaScript
+{ key: 'room', label: 'Room', all: 'Alle Räume', options: props.rooms }
+Verbesserung: label: 'Raum' (oder 'Saal') verwenden, damit es zu 'Alle Räume' und den übrigen deutschen Labels passt.
+
+4. Defensiver Fallback in useConferenceData.js
+Falls data.rooms in einer Testumgebung oder unvollständigen JSON-Datei einmal fehlt, würde filterOptions.rooms undefined liefern und filterOptions.rooms.map(...) in ConferenceList.vue abstürzen.
+
+Verbesserung: Analog zu sicheren Array-Zugriffen in filterOptions ein Fallback ergänzen:
+
+JavaScript
+rooms: data.rooms ?? [],
+Wenn du möchtest, poste noch den vollständigen Code von ConferenceList.vue und BaseMenu.vue, dann prüfe ich auch die restlichen Zeilen (inklusive resetFilters, Template und Prop-Kommentare) vollständig durch.
+
+- **Übernommen:** Fallback ergänzt  rooms: data.rooms ?? [], falls daten fehlen soll der filter nicht die Application abstürzen lassen.
+- **Korrigiert/Abgelehnt:** resetFilters - room ist vorhanden. AI hat diesen Code Part nicht von mir erhalten, diesen habe ich schon angepasst. Name Rooms auf Raum wurde auch schon angepasst. 
+- **Prüfmethode:** 
+Test Browser F12 in Eintwicklertools Console mit rooms: undefined ?? [],:
+
+const data = {};
+const rooms = data.rooms ?? [];
+console.log(rooms); 
+-> Ergebnis: []  und ANwendung läuft weiter, Filter zeigt nur dropdown "Alle Räume" und sonst keine Werte
+
 ### Nicht mit AI umgesetzt: 
 
 Selbst implementiert wurde die UI-Anbindung in BaseMenu.vue & ConferneceList.vue

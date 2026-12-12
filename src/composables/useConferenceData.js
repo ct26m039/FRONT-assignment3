@@ -102,7 +102,7 @@ const filterOptions = {
   days: data.conference.dates,
   levels: unique(data.sessions.map((s) => s.level)),
   formats: unique(data.sessions.map((s) => s.format)),
-  rooms: data.rooms,
+  rooms: data.rooms ?? [],
 }
 
 // ---------- Conference (single session) ----------
