@@ -11,6 +11,7 @@ const props = defineProps({
   days: { type: Array, default: () => [] },
   levels: { type: Array, default: () => [] },
   formats: { type: Array, default: () => [] },
+  rooms: { type: Array, default: () => [] },
   resultCount: { type: Number, default: 0 },
   totalCount: { type: Number, default: 0 },
 })
@@ -22,6 +23,7 @@ const selects = computed(() => [
   { key: 'day', label: 'Tag', all: 'Alle Tage', options: props.days },
   { key: 'level', label: 'Level', all: 'Alle Level', options: props.levels },
   { key: 'format', label: 'Format', all: 'Alle Formate', options: props.formats },
+  { key: 'room', label: 'Room', all: 'Alle Räume', options: props.rooms },
 ])
 
 const hasFilters = computed(() => Object.values(props.modelValue).some((v) => v !== ''))
