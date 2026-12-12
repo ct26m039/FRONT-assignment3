@@ -12,6 +12,6 @@ Der Codeabschnitt war relativ kurz und überschaubar und hat mit dem vorhadenn F
 
 iii. Wo würdet ihr AI künftig bewusst nicht einsetzen — und warum nicht?
 Ich würde nicht die gleiche AI zur Code-Generierung und zum Testen und Review nutzen. Ich würde jeweils ein anderes Model verwenden, da ich nicht sicherstellen kann, dass das gleiche Model alles erkennt.
-Ich würde mit AI von Beginn an immer das gesamte Projekt vorstellen und nichtnur einzelne Features implemnetieren ohne zusätzlichen Context über den vorhanden Code. 
+Ich würde mit AI von Beginn an immer das gesamte Projekt vorstellen und nicht nur einzelne Features implemnetieren ohne zusätzlichen Context über den vorhanden Code. 
 
 Schlussbemerkung:
