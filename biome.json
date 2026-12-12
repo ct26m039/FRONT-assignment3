@@ -15,7 +15,11 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"preset": "recommended"
+			"preset": "recommended",
+			"complexity": "warn",
+			"security": "error",
+			"correctness": "warn",
+			"style": "info"
 		}
 	},
 	"javascript": {
