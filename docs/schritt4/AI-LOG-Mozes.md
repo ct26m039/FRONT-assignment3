@@ -475,6 +475,7 @@ findConflicts,
 Bitte gib mir den notwendigen Code zum Einbinden. Solltest du noch notwendige Information benötigen erfinde nichts selber sondern stelle Fragen.
 
 - **Zweck:** Code Generierung Filter Option
+
 - **Antwort:** 
 In useConferenceData.js müssen nur zwei Stellen angepasst werden:
 
@@ -545,8 +546,37 @@ rooms: data.rooms,
 
 - **Prüfmethode:** Manuelle Verifikation in der laufenden Anwendung npm run dev: Überprüfung der Dropdown-Optionen anhand von conference-data.json, Test der Einzelfilterung nach Raum, Prüfung der Verknüpfung mit bestehenden Filtern (Track, Tag, etc), Kontrolle des Reset-Buttons.
 
+### Eintrag
+- **Datum:** 12.12.2026
+- **Tool:** Gemini
+- **Prompt:** Was wäre in dem Fall eine angemessene Prüfmethode?
+- **Zweck:** Geeignete Prüfmethode finden um AI Code zu testen
+- **Antwort:** 
+Deine Prüfmethode (Verifikation) kannst du nachvollziehbar in zwei Schritte aufteilen – je nachdem, ob du nur im Browser oder zusätzlich mit automatisierten Tests prüfst:
+
+1. Manuelle Browser-Prüfung (Funktions- & UI-Test)
+Ablauf: Anwendung lokal über npm run dev gestartet und das Programm-Overview im Browser geöffnet.
+
+Geprüfte Testfälle:
+
+Dropdown-Befüllung: Alle 4 Räume aus conference-data.json (Hauptsaal, Saal A, Saal B, Saal C) werden unter „Alle Räume“ korrekt angezeigt.
+
+Einzelfilter: Auswahl eines Raums (z. B. Hauptsaal) zeigt ausschließlich Vorträge dieses Raums an; die Trefferanzahl (resultCount) aktualisiert sich korrekt.
+
+UND-Verknüpfung (Kombination): Kombination aus Raum-Filter + weiterem Filter (z. B. Saal A + Tag oder Suchbegriff) liefert nur Vorträge, die beide Kriterien erfüllen.
+
+Reset-Verhalten: Klick auf „Filter zurücksetzen“ setzt das Raum-Dropdown wieder auf „Alle Räume“ zurück und stellt die Gesamtliste her.
+
+Browser-Konsole: Kontrolle auf Laufzeitfehler oder Vue-Warnungen.
+
+2. Optional: Automatisierter Unit-Test (falls ihr Vitest / Test-Suite im Projekt habt)
+Ablauf: Unit-Tests für filterSessions({ room: 'main-hall' }) und kombinierte Filterkriterien in der Test-Suite ergänzen und per npm run test (bzw. npx vitest) ausführen.
+
+- **Übernommen:** Manuelle Browser-Prüfung (Funktions- & UI-Test)
+- **Korrigiert/Abgelehnt:** Ich habe "Automatisierter Unit-Test" abgelehnt
+- **Prüfmethode:** Abgleichen der Ergebnisse der Prüfmethode mit den Daten aus useConferenceData.js
+
 ### Nicht mit AI umgesetzt: 
-Filteroption nach "Room"
 
 Selbst implementiert wurde die UI-Anbindung in BaseMenu.vue & ConferneceList.vue
 
