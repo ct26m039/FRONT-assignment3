@@ -26,6 +26,7 @@ const trackOptions = filterOptions.tracks.map((t) => ({ value: t.id, label: t.na
 const dayOptions = filterOptions.days.map((d) => ({ value: d, label: formatDay(d) }))
 const levelOptions = filterOptions.levels.map((l) => ({ value: l, label: l }))
 const formatOptions = filterOptions.formats.map((f) => ({ value: f, label: f }))
+const roomOptions = filterOptions.rooms.map((r) => ({value: r.id, label:r.name}))
 
 // Filter (UND-verknüpft) -> nach Tag gruppieren -> Beschriftung ergänzen
 const filtered = computed(() => filterSessions(filters.value))
@@ -44,6 +45,7 @@ const groups = computed(() =>
       :days="dayOptions"
       :levels="levelOptions"
       :formats="formatOptions"
+      :rooms="roomOptions"
       :result-count="filtered.length"
       :total-count="sessions.length"
       @reset="resetFilters"
