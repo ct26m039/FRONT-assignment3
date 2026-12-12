@@ -541,8 +541,9 @@ und
 rooms: data.rooms,
 
 
-- **Korrigiert/Abgelehnt:** Nichts
-- **Prüfmethode:**
+- **Korrigiert/Abgelehnt:** Nichts, hat alles mit den bestehenden Filteroptionen zusammengepasst.
+
+- **Prüfmethode:** Manuelle Verifikation in der laufenden Anwendung npm run dev: Überprüfung der Dropdown-Optionen anhand von conference-data.json, Test der Einzelfilterung nach Raum, Prüfung der Verknüpfung mit bestehenden Filtern (Track, Tag, etc), Kontrolle des Reset-Buttons.
 
 ### Nicht mit AI umgesetzt: 
 Filteroption nach "Room"
