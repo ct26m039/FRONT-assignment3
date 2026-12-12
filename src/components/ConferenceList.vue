@@ -7,7 +7,7 @@ import BaseList from './BaseList.vue'
 
 const { sessions, filterSessions, groupSessionsByDay, filterOptions } = useConferenceData()
 
-const emptyFilters = () => ({ query: '', trackId: '', day: '', level: '', format: '' })
+const emptyFilters = () => ({ query: '', trackId: '', day: '', level: '', format: '', room: '' })
 const filters = ref(emptyFilters())
 const resetFilters = () => {
   filters.value = emptyFilters()
