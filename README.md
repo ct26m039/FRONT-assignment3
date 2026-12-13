@@ -73,3 +73,11 @@ Ich bin doch eher zwiegespalten was den AI Einsatz anbelangt. Ohne Frage resulti
 
 ### Mózes
 Ich stimme Mario zu, dass es notwendige Einschränkungen und Regeln braucht. Oft sind die Antworten zu oberflächlich. Für Features, die schon getestet wurden, sehe ich AI für Vibe-Coding auch als sehr hilfreich an. Wenn man sich, wie ich, nicht so tief in der Materie auskennt, können sich hier zwar viele unbemerkte Fehler einschleichen, gleichzeitig lassen sich Fehler damit aber auch schneller finden.   
+
+
+### Verifikation: Linter-Gate 
+**Datum:** 13.12.2026
+**Geprüft von:** Fanny 
+**Testfall:** Absichtlichen Regelverstoß in `src/composables/useConferenceData.js` eingebaut mit Ziele `const testLinterFehler = 123` , mit `git add` gestaged und einen Commit (`git commit -m "test: linter gate verification"`) ausgelöst.
+**Ergebnis:** Der `pre-commit`-Hook hat Biome ausgeführt, den Fehler gemeldet und den Commit zuverlässig blockiert. Anschließend wurde die Testzeile entfernt und mit `git status` ein sauberes Working Tree (`nothing to commit, working tree clean`) bestätigt. 
+
