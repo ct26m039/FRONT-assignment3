@@ -4,7 +4,9 @@ Model used: Gemini
 ### Eintrag
 - **Datum:** 12.12.2026
 - **Tool:** Gemini
-- **Prompt:** Hallo für meine bestehende Anwendung möchte ich einen Filter rooms implementieren, für die Vorträge aus den vorhandenen Daten aus der Datei confernce-data.json mit "rooms": [
+- **Prompt:** Hallo für meine bestehende Anwendung möchte ich einen Filter rooms implementieren, für die Vorträge aus den vorhandenen Daten aus der Datei confernce-data.json mit 
+```
+"rooms": [
 
 { "id": "main-hall", "name": "Hauptsaal", "capacity": 400 },
 
@@ -79,10 +81,9 @@ const groups = computed(() =>
 groupSessionsByDay(filtered.value).map((g) => ({ ...g, label: formatDay(g.day) })),
 
 )
-
+```
+```
 </script>
-
-
 
 <template>
 
@@ -471,7 +472,7 @@ findConflicts,
 }
 
 }
-
+```
 Bitte gib mir den notwendigen Code zum Einbinden. Solltest du noch notwendige Information benötigen erfinde nichts selber sondern stelle Fragen.
 
 - **Zweck:** Code Generierung Filter Option
@@ -589,7 +590,7 @@ In deinem Ausschnitt von ConferenceList.vue war die Definition von filters und r
 
 Prüfpunkt: Falls dort noch const filters = ref({ query: '', trackId: '', day: '', level: '', format: '' }) steht und room: '' fehlt:
 
-beim Klick auf „Filter zurücksetzen“ wird filters.value.room nicht auf '' zurückgesetzt (oder bleibt undefined, was beim <select> zu einem falschen Anzeigestatus führen kann).
+beim Klick auf „Filter zurücksetzen“ wird filters.value.room nicht auf '' zurückgesetzt (oder bleibt undefined, was beim "select" zu einem falschen Anzeigestatus führen kann).
 
 Verbesserung: Sicherstellen, dass room: '' sowohl im initialen filters-Objekt als auch in resetFilters() explizit enthalten ist.
 
