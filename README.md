@@ -51,7 +51,19 @@ A: Bei der visuellen Gestalltung bzw. CSS-Files. AI hat einen sehr einfach erken
 
 ### Fanny Mózes
 
-Reflexionssdatei: https://github.com/ct26m039/FRONT-assignment3/blob/master/docs/schritt4/README_Fanny.md
+i. Was hat euch beim AI-Einsatz in diesem Schritt am meisten überrascht —
+positiv oder negativ — und warum?
+
+Mich hat postitiv überrascht, dass AI zusätzlich auch angemerkt hat, das der Room-Filter auch beim Reset Filter Button hinzugefügt gehört, ohne, dass ich diesen extra erwähnt hätte. Ich fand auch gut wie genau beschrieben und begründet die Antworten sind. 
+Negativ finde ich dass die AI die Fallback-Option schon von vorherein hätte ergänzen können und nicht erst nach meiner Code Review Anfrage. Ich habe das Gefühl, dass Randfälle und Fehler-Logs nicht direkt berücksichtigt werden. 
+
+ii. Eine konkrete Stelle, an der ihr einen AI-Vorschlag bewusst abgelehnt oder stark
+verändert habt — was war der Auslöser?
+Der Codeabschnitt war relativ kurz und überschaubar und hat mit dem vorhadenn Filtercode zusammen gepasst, deshalb habe ich da nichts verworfen. Da ich selber auf Anpassungen gestoßen bin und diese AI nicht mitgeteilt habe, kamen beim Review noch Vorschläge welche schon umgesetzt wurden. 
+
+iii. Wo würdet ihr AI künftig bewusst nicht einsetzen — und warum nicht?
+Ich würde nicht die gleiche AI zur Code-Generierung und zum Testen und Review nutzen. Ich würde jeweils ein anderes Model verwenden, da ich nicht sicherstellen kann, dass das gleiche Model alles erkennt.
+Ich würde mit AI von Beginn an immer das gesamte Projekt vorstellen und nicht nur einzelne Features implemnetieren ohne zusätzlichen Context über den vorhanden Code. 
 
 ## Schlussbemerkung
 
@@ -60,3 +72,4 @@ Reflexionssdatei: https://github.com/ct26m039/FRONT-assignment3/blob/master/docs
 Ich bin doch eher zwiegespalten was den AI Einsatz anbelangt. Ohne Frage resultieren daraus schnellere Implementierungen von Features und der Lerneffekt was neue Technologien anbelangt ist ebenfalls höher, zumindest bei mir. Jedoch ist mir die Technologie immer noch zu fehlerhaft, vor allem sobald es an das Visuelle geht. Ich selber finde Vibe-Coding besonders hilfreich, jedoch braucht es viele Einschränkungen und Regeln bevor es den Effekt hat, den ich mir wünsche.
 
 ### Mózes
+Ich stimme Mario zu, dass es notwendige Einschränkungen und Regeln braucht. Oft sind die Antworten zu oberflächlich. Für Features, die schon getestet wurden, sehe ich AI für Vibe-Coding auch als sehr hilfreich an. Wenn man sich, wie ich, nicht so tief in der Materie auskennt, können sich hier zwar viele unbemerkte Fehler einschleichen, gleichzeitig lassen sich Fehler damit aber auch schneller finden.   
