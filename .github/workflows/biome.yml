@@ -13,9 +13,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
         with:
-          fetch-depth: 0
           persist-credentials: false
       - name: Setup Biome
         uses: biomejs/setup-biome@v2
       - name: Run Biome
-        run: biome ci --changed .
+        run: biome ci .
