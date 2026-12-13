@@ -52,3 +52,11 @@ A: Bei der visuellen Gestalltung bzw. CSS-Files. AI hat einen sehr einfach erken
 ### Fanny Mózes
 
 Reflexionssdatei: https://github.com/ct26m039/FRONT-assignment3/blob/master/docs/schritt4/README_Fanny.md
+
+## Schlussbemerkung
+
+### Steindl
+
+Ich bin doch eher zwiegespalten was den AI Einsatz anbelangt. Ohne Frage resultieren daraus schnellere Implementierungen von Features und der Lerneffekt was neue Technologien anbelangt ist ebenfalls höher, zumindest bei mir. Jedoch ist mir die Technologie immer noch zu fehlerhaft, vor allem sobald es an das Visuelle geht. Ich selber finde Vibe-Coding besonders hilfreich, jedoch braucht es viele Einschränkungen und Regeln bevor es den Effekt hat, den ich mir wünsche.
+
+### Mózes
