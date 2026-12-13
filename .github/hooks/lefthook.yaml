@@ -1,0 +1,4 @@
+pre-commit:
+  commands:
+    lint:
+      run: npx @biomejs/biome lint --no-errors-on-unmatched --files-ignore-unknown=true --error-on-warnings {staged_files}
