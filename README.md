@@ -30,3 +30,25 @@ Addendum:
 
 The original Fanny-Mozes branch caused issues during development and so was depricated mid-development. 
 A new branch was created to fix issues, but the old branch is still available with all commits for proof of work.
+
+## AI-Reflexion
+
+### Steindl Mario
+
+i. Was hat euch beim AI-Einsatz in diesem Schritt am meisten überrascht —
+positiv oder negativ — und warum?
+
+A: Der AI-Einsatz in diesem Abschnitt war sehr überraschend, sowohl positiv als auch negative. Die KI hat zwar die erforderliche Funktionalität bereitstellt, aber sehr viele Fehler hat was Clean Code anbelangt. Variablen werden definiert und dann nie verwendet, Magic Numbers kommen vor und viele Kosmetische fehler sind ebenfalls vorhanden. Sie begründet zwar extrem gut ihre Entscheidungen und oft sind diese auch korrekt, jedoch sickern viele kleine Fehler durch vor allem bei großen Code-Snippets oder gar ganzen files.
+
+ii. Eine konkrete Stelle, an der ihr einen AI-Vorschlag bewusst abgelehnt oder stark
+verändert habt — was war der Auslöser?
+
+A: Die gesamte Implementierung des Linters/Biome. Die AI hat zwar Vorschläge bezüglich der Linter-Einstellungen gegeben, diese sind jedoch viel zu seicht ausgefallen und sind so eingestellt worden, dass der AI generierte Code ohne große Probleme durchgewunken werden könnte. Exact Vorschläge stehen im AI-LOG.
+
+iii. Wo würdet ihr AI künftig bewusst nicht einsetzen — und warum nicht?
+
+A: Bei der visuellen Gestalltung bzw. CSS-Files. AI hat einen sehr einfach erkennbaren Stil der extrem oft verwendet wird und somit sehr schnell zu homogenen Seiten und Menüs führt. Ganz oft kommt es auch vor, das wichtige Elemente für die User Experience nicht gut genug sind, oder ganz fehlen.
+
+### Fanny Mózes
+
+Reflexionssdatei: https://github.com/ct26m039/FRONT-assignment3/blob/master/docs/schritt4/README_Fanny.md
