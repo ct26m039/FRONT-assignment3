@@ -4,7 +4,7 @@
 		"enabled": true,
 		"clientKind": "git",
 		"defaultBranch": "master",
-		"useIgnoreFile": true
+		"useIgnoreFile": false
 	},
 	"files": {
 		"includes": ["**", "!!**/dist"]
